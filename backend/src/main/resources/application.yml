@@ -1,0 +1,31 @@
+# 知华科技（上海如静知华信息科技有限公司） · https://www.zhuatech.cn/ · 商业授权微信 zhuatech / zhuatech2
+spring:
+  datasource:
+    url: jdbc:mariadb://mysql:3306/zhuatech_timerdesk?connectionTimeZone=UTC&allowLocalInfile=false
+    username: timerdesk
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+server:
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: TIMERDESK_SESSION
+        http-only: true
+        same-site: strict
+        secure: ${COOKIE_SECURE:false}
+  error:
+    include-message: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+timerdesk:
+  initial: ${ADMIN_PASSWORD}
