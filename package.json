@@ -1,0 +1,23 @@
+{
+  "name": "zhuatech-timerdesk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node build.js && node --check test/integration.js && node --check test/browser.js",
+    "setup": "node scripts/init-env.js",
+    "backup": "node scripts/database.js backup",
+    "test": "node test/integration.js && node test/browser.js"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.2",
+    "playwright": "^1.66.1"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "知华桌台计时收银系统 TimerDesk",
+  "author": "上海如静知华信息科技有限公司",
+  "homepage": "https://www.zhuatech.cn/"
+}
