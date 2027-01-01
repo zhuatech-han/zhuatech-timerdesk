@@ -1,0 +1,17 @@
+create table policy(id int primary key,threshold bigint default 0,saving bigint default 0,rounding varchar(12) default '不抹零',revision int default 1);
+insert into policy(id) values(1);
+create table account(id int auto_increment primary key,login varchar(32) unique not null,label varchar(48),passhash varchar(90),kind varchar(16),dept varchar(40) default '总部',rights_list varchar(100) default '',enabled int default 1,revision int default 1,created datetime);
+create table audit(id int auto_increment primary key,actor varchar(40),event varchar(40),target varchar(200),result varchar(16),created datetime);
+create table submission(ref varchar(80) primary key,actor varchar(32),created datetime);
+create table shop(id int auto_increment primary key,store varchar(40) unique);
+insert into shop(store) values('中心店');
+create table seat(id int auto_increment primary key,store varchar(40),zone varchar(32),title varchar(40),weekday varchar(100),weekend varchar(100),minimum bigint,minutes int,packagefee bigint,revision int default 1,unique(store,title));
+create table member(id int auto_increment primary key,card varchar(32) unique,person varchar(32),tier varchar(20),discount int,balance bigint default 0,points bigint default 0);
+create table coupon(id int auto_increment primary key,customer int,threshold bigint,saving bigint,expiry date,usedby int);
+create table bill(id int auto_increment primary key,seat int,store varchar(40),title varchar(40),customer int,actor varchar(32),created datetime,state varchar(16),revision int default 1,accesskey char(36) unique,plan int,covered int,packagefee bigint,minimum bigint,merged bigint default 0,closed datetime,method varchar(16),charge bigint,total bigint,goods bigint,costsum bigint,rebate bigint,points int,earned bigint,coupon int,cashier varchar(32),paid datetime,remark varchar(160),joint int,index(seat,state));
+create table spanlog(id int auto_increment primary key,bill int,title varchar(40),weekday varchar(100),weekend varchar(100),began datetime,ended datetime,index(bill));
+create table item(id int auto_increment primary key,title varchar(50),barcode varchar(40) unique,category varchar(32),kitchen varchar(32),supplier varchar(40),price bigint,vip bigint,cost bigint,safety int,reward varchar(8),gift int,revision int default 1);
+create table stock(id int auto_increment primary key,store varchar(40),item int,qty int default 0 check(qty>=0),expiry date,revision int default 1,unique(store,item));
+create table movement(id int auto_increment primary key,store varchar(40),item int,delta int,remain int,actor varchar(32),created datetime,state varchar(20),bill int,dest varchar(40),expiry date);
+create table dish(id int auto_increment primary key,bill int,stock int,title varchar(50),qty int,price bigint,cost bigint,kitchen varchar(32),actor varchar(32),created datetime,state varchar(16),reward varchar(8),seatname varchar(40),index(bill));
+create table ledger(id int auto_increment primary key,store varchar(40),bill int,customer int,actor varchar(32),state varchar(16),method varchar(16),amount bigint,wallet bigint,score bigint,created datetime,index(created));
